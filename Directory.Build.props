@@ -1,0 +1,49 @@
+<Project>
+
+  <!--
+    Shared properties for all library projects.
+    Package versions are defined ONLY in Directory.Packages.props (Central Package Management).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Central Package Management: a <PackageReference/> without Version is allowed in csproj -->
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+
+    <!-- Strictness: compiler warnings fail the build. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <!-- Style rules from .editorconfig do not fail the build; they are IDE hints only. -->
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+
+    <!-- XML documentation is part of the library API.
+         The requirement to document members is configured in .editorconfig (CS1591),
+         not here: two switches for one diagnostic conflict under TreatWarningsAsErrors. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- Reproducible build. -->
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+
+    <VersionPrefix>0.4.0</VersionPrefix>
+    <Authors>McpHosting contributors</Authors>
+    <Copyright>© 2026</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.en.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <!-- The English README is packed into every package as PackageReadmeFile. -->
+  <ItemGroup Condition="'$(IsPackable)' != 'false'">
+    <None Include="$(MSBuildThisFileDirectory)README.en.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <!--
+    InvariantGlobalization is intentionally NOT set here: it is a consumer application setting,
+    not a library setting. Inheriting it from a library project would change culture API behavior for all clients.
+  -->
+
+</Project>

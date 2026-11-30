@@ -1,0 +1,22 @@
+# Сборка
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+publish/
+artifacts/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# Логи и временные файлы MCP-серверов
+*.log
+*.tmp
+
+# Локальные инструкции для агентов (не публикуются)
+AGENTS.md

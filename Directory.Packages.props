@@ -1,0 +1,31 @@
+<Project>
+
+  <!--
+    Central Package Management: a single package version for all projects in the repository
+    and for future MCP servers consuming the library.
+    In csproj use <PackageReference Include="..." /> without Version.
+  -->
+  <ItemGroup Label="MCP SDK">
+    <!-- Official C# SDK for Model Context Protocol: server core + stdio transport -->
+    <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
+    <!-- Streamable HTTP transport for ASP.NET Core (McpHosting.Http project) -->
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Core">
+    <!-- HostApplicationBuilder, DI, logging; Configuration.Json comes transitively -->
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup Label="Optional metrics (McpHosting.Prometheus)">
+    <!-- prometheus-net core: ASP.NET-specific parts stay with the consumer -->
+    <PackageVersion Include="prometheus-net" Version="8.2.1" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tests">
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.2" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>

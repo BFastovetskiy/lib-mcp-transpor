@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <!-- Tests do not need XML documentation. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- HTTP surface tests (Kestrel/TestServer) require the same shared framework as McpHosting.Http. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\McpHosting\McpHosting.csproj" />
+    <ProjectReference Include="..\..\src\McpHosting.Http\McpHosting.Http.csproj" />
+    <ProjectReference Include="..\..\src\McpHosting.Prometheus\McpHosting.Prometheus.csproj" />
+    <!-- Built before the tests (StdoutPurityTests launches it as a process) but not referenced. -->
+    <ProjectReference Include="..\..\samples\EchoServer\EchoServer.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/McpHosting/McpHosting.csproj" />
+    <Project Path="src/McpHosting.Http/McpHosting.Http.csproj" />
+    <Project Path="src/McpHosting.Prometheus/McpHosting.Prometheus.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/McpHosting.Tests/McpHosting.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/EchoServer/EchoServer.csproj" />
+  </Folder>
+</Solution>

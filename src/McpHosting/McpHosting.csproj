@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>McpHosting</RootNamespace>
+    <AssemblyName>McpHosting</AssemblyName>
+    <Description>Core MCP server hosting: transport selection (stdio by default), stderr logging, CLI/env/JSON configuration, server identity. No ASP.NET Core dependency.</Description>
+    <PackageId>McpHosting</PackageId>
+    <PackageTags>mcp;model-context-protocol;hosting;stdio</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- HostApplicationBuilder + DI/logging/configuration.
+         Microsoft.Extensions.Configuration.Json comes transitively: it is needed by the JSON config layer (PR3). -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <!-- McpServerOptions, AddMcpServer(), WithStdioServerTransport() -->
+    <PackageReference Include="ModelContextProtocol" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- McpHosting.Http adds HTTP-specific extensions to McpApplicationBuilder
+         (MapHttpGet) without pulling ASP.NET Core types into the core. -->
+    <InternalsVisibleTo Include="McpHosting.Http" />
+  </ItemGroup>
+
+</Project>

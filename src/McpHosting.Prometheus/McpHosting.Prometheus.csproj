@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>McpHosting.Prometheus</RootNamespace>
+    <AssemblyName>McpHosting.Prometheus</AssemblyName>
+    <Description>Optional MCP tool call metrics adapter for prometheus-net. Consumers that do not need Prometheus do not reference this assembly.</Description>
+    <PackageId>McpHosting.Prometheus</PackageId>
+    <PackageTags>mcp;metrics;prometheus</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="prometheus-net" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Core only: the tool call observer works in both stdio and HTTP. -->
+    <ProjectReference Include="..\McpHosting\McpHosting.csproj" />
+  </ItemGroup>
+
+</Project>

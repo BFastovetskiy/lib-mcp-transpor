@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>EchoServer</RootNamespace>
+    <AssemblyName>EchoServer</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\McpHosting\McpHosting.csproj" />
+    <ProjectReference Include="..\..\src\McpHosting.Http\McpHosting.Http.csproj" />
+    <ProjectReference Include="..\..\src\McpHosting.Prometheus\McpHosting.Prometheus.csproj" />
+  </ItemGroup>
+
+</Project>

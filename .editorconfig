@@ -1,0 +1,33 @@
+root = true
+
+[*]
+charset = utf-8-bom
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_size = 4
+indent_style = space
+
+# Preferred style: file-scoped namespaces.
+csharp_style_namespace_declarations = file_scoped:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:error
+
+# Public library API must have XML documentation (GenerateDocumentationFile in Directory.Build.props).
+# With TreatWarningsAsErrors, a missing comment on a public member is a build error.
+dotnet_diagnostic.CS1591.severity = warning
+
+[*.csproj]
+indent_size = 2
+indent_style = space
+
+[*.{props,targets,nuspec,config,json,xml}]
+indent_size = 2
+indent_style = space
+
+[*.md]
+trim_trailing_whitespace = false
